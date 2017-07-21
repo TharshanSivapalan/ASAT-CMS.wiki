@@ -195,10 +195,10 @@ INSERT INTO `settings` (`id`, `nom`, `valeur`) VALUES
 (5, 'pays', 'France'),
 (6, 'ville', 'Paris'),
 (7, 'adresse', '22 rue de Picpus'),
-(9, 'code postal', '91700'),
-(10, 'telephone', '3456789'),
-(11, 'email', 'effe@eefef.fr'),
-(12, 'itineraire', 'metro 34 sortie 2');
+(8, 'code postal', '91700'),
+(9, 'telephone', '3456789'),
+(10, 'email', 'effe@eefef.fr'),
+(11, 'itineraire', 'metro 34 sortie 2');
 
 -- --------------------------------------------------------
 
