@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: localhost:3306
--- Generation Time: Jul 19, 2017 at 07:46 AM
+-- Generation Time: Jul 22, 2017 at 12:58 PM
 -- Server version: 5.6.35
 -- PHP Version: 5.6.30
 
@@ -34,8 +34,8 @@ CREATE TABLE `article` (
 --
 
 INSERT INTO `article` (`id`, `titre`, `content`, `date_created`, `date_update`, `id_user`) VALUES
-(1, 'Article 1', 'Lorem ipsum dolor sit amet, consectetur adipisicing elit. Libero itaque ratione voluptate excepturi repellendus aliquam recusandae architecto, vero nemo quo doloremque quasi odit consectetur rem magnam, aliquid ea quidem deleniti.\r\n\r\nLorem ipsum dolor sit amet, consectetur adipisicing elit. Libero itaque ratione voluptate excepturi repellendus aliquam recusandae architecto, vero nemo quo doloremque quasi odit consectetur rem magnam, aliquid ea quidem deleniti.', '2017-07-19 00:45:01', '0000-00-00 00:00:00', 1),
-(2, 'Article 2', 'Lorem ipsum dolor sit amet, consectetur adipisicing elit. Libero itaque ratione voluptate excepturi repellendus aliquam recusandae architecto, vero nemo quo doloremque quasi odit consectetur rem magnam, aliquid ea quidem deleniti.\r\n\r\nLorem ipsum dolor sit amet, consectetur adipisicing elit. Libero itaque ratione voluptate excepturi repellendus aliquam recusandae architecto, vero nemo quo doloremque quasi odit consectetur rem magnam, aliquid ea quidem deleniti.', '2017-07-19 00:45:01', '0000-00-00 00:00:00', 1);
+(1, 'Article 1', 'Lorem ipsum dolor sit amet, consectetur adipisicing elit. Libero itaque ratione voluptate excepturi repellendus aliquam recusandae architecto, vero nemo quo doloremque quasi odit consectetur rem magnam, aliquid ea quidem deleniti.\r\n\r\nLorem ipsum dolor sit amet, consectetur adipisicing elit. Libero itaque ratione voluptate excepturi repellendus aliquam recusandae architecto, vero nemo quo doloremque quasi odit consectetur rem magnam, aliquid ea quidem deleniti.', '2017-07-20 09:10:24', '0000-00-00 00:00:00', 1),
+(2, 'Article 2', 'Lorem ipsum dolor sit amet, consectetur adipisicing elit. Libero itaque ratione voluptate excepturi repellendus aliquam recusandae architecto, vero nemo quo doloremque quasi odit consectetur rem magnam, aliquid ea quidem deleniti.\r\n\r\nLorem ipsum dolor sit amet, consectetur adipisicing elit. Libero itaque ratione voluptate excepturi repellendus aliquam recusandae architecto, vero nemo quo doloremque quasi odit consectetur rem magnam, aliquid ea quidem deleniti.', '2017-07-20 09:10:24', '0000-00-00 00:00:00', 1);
 
 -- --------------------------------------------------------
 
@@ -70,7 +70,7 @@ CREATE TABLE `groupuser` (
 --
 
 INSERT INTO `groupuser` (`id`, `name`, `permission`, `date_created`, `date_updated`) VALUES
-(1, 'Administrateurs', 1, '2017-07-19 00:45:02', '2017-07-19 00:45:02');
+(1, 'Administrateurs', 1, '2017-07-20 09:10:25', '2017-07-20 09:10:25');
 
 -- --------------------------------------------------------
 
@@ -180,7 +180,7 @@ CREATE TABLE `schedule` (
 CREATE TABLE `settings` (
   `id` int(11) NOT NULL,
   `nom` varchar(255) NOT NULL,
-  `valeur` varchar(255) NOT NULL
+  `valeur` text NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
 --
@@ -188,17 +188,17 @@ CREATE TABLE `settings` (
 --
 
 INSERT INTO `settings` (`id`, `nom`, `valeur`) VALUES
-(1, 'nom du site', 'Tacos'),
+(1, 'nom du site', 'ASAT-CMS'),
 (2, 'slogan', 'manger c est manger'),
 (3, 'logo', 'logo.png'),
-(4, 'google maps', '<iframe src=\"https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d5272.2919181837515!2d2.357604020175256!3d48.64532289769136!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x1783cf2150f7aaa2!2sBOUCHERIE+HALAL!5e0!3m2!1sfr!2sfr!4v1500120742880\" w'),
+(4, 'google maps', '<iframe frameborder=\"0\" height=\"350\" marginheight=\"0\" marginwidth=\"0\" scrolling=\"no\" src=\"https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2625.6333748191305!2d2.3854731999999874!3d48.8461315!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x47e6720d997a4b7d%3A0x86fe46d4b5ab876!2s21+Rue+Erard%2C+75012+Paris%2C+France!5e0!3m2!1sfr!2sus!4v1413469977854\" width=\"640\"></iframe>'),
 (5, 'pays', 'France'),
 (6, 'ville', 'Paris'),
 (7, 'adresse', '22 rue de Picpus'),
-(8, 'code postal', '91700'),
-(9, 'telephone', '3456789'),
-(10, 'email', 'effe@eefef.fr'),
-(11, 'itineraire', 'metro 34 sortie 2');
+(9, 'code postal', '91700'),
+(10, 'telephone', '3456789'),
+(11, 'email', 'effe@eefef.fr'),
+(12, 'itineraire', 'metro 34 sortie 2');
 
 -- --------------------------------------------------------
 
@@ -219,8 +219,8 @@ CREATE TABLE `theme` (
 --
 
 INSERT INTO `theme` (`id`, `name`, `thumbnail`, `statut`, `link`) VALUES
-(1, 'theme1', 'template1.png', 0, ''),
-(2, 'theme2', 'template2.png', 1, '');
+(1, 'theme1', 'template1.png', 1, ''),
+(2, 'theme2', 'template2.png', 0, '');
 
 -- --------------------------------------------------------
 
@@ -246,7 +246,7 @@ CREATE TABLE `user` (
 --
 
 INSERT INTO `user` (`id`, `email`, `login`, `password`, `status`, `date_inserted`, `date_updated`, `id_groupuser`, `token`, `reset_at`) VALUES
-(1, 'admin@domain.com', 'admin', '$2y$10$Ml3X/G9RSR7ScMprdW/Ujuq3Pw9sNTZ3yipt9kp8e57bf7kkjwz2y', 1, '2017-07-19 00:45:02', '2017-07-19 00:45:02', 1, NULL, NULL);
+(1, 'shiva.srajah@gmail.com', 'admin', '$2y$10$0e3fkFU9R35YivevazlMUO0bxZSXs9oOuStben2XgpKlgtxJcGFfq', 1, '2017-07-20 09:10:25', '2017-07-20 09:10:25', 1, NULL, NULL);
 
 --
 -- Indexes for dumped tables
